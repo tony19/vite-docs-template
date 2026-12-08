@@ -44,18 +44,17 @@ This repo is a template for [Vite.js docs translation repositories](https://gith
     * *Ping the [`#docs` channel](https://discord.com/channels/804011606160703521/855049073157341234) in [Discord](https://chat.vitejs.dev) or [GitHub Discussions](https://github.com/vitejs/vite/discussions/categories/general) for others who can help with translations.*
     * *Submit pull requests in your repo for this work so that collaborators can proofread the translations.*
 
-5. Create a [pull request in Vite's main repo](https://github.com/vitejs/vite/pulls) to update the [locale links in `docs/.vitepress/config.ts`](https://github.com/vitejs/vite/blob/1e078ad1902ae980741d6920fc3a72d182fcf179/docs/.vitepress/config.ts#L55-L62), which would add the new language to the dropdown on the Vite homepage. Specifically, append to `localeLinks.items[]` an object with these keys:
+5. Create a [pull request in Vite's main repo](https://github.com/vitejs/vite/pulls) to update the [locale links in `docs/.vitepress/config.ts`](https://github.com/vitejs/vite/blob/main/docs/.vitepress/config.ts), which would add the new language to the dropdown on the Vite homepage. Specifically, add an entry to the top-level `locales` object, using the language's [ISO 639-1 code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) as the key. The entry should contain:
 
-    - `text` - the language name in its native spelling (e.g., `Español`)
-    - `link` - the URL to the target site, composed of the language's [ISO 639-1 code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) as a subdomain of `https://vitejs.dev` (e.g., `https://es.vitejs.dev`)
+    - `label` - the language name in its native spelling (e.g., `Español`)
+    - `link` - the URL to the target site, composed of the language's ISO 639-1 code as a subdomain of `https://vite.dev` (e.g., `https://es.vite.dev`)
 
     *Example for French:*
 
     ```js
-    localeLinks: {
-      items: [
-        { text: 'Française', link: 'https://fr.vitejs.dev' },
-      ]
+    locales: {
+      // Keep the existing locale entries and add the new language.
+      fr: { label: 'Français', link: 'https://fr.vite.dev' },
     },
     ```
 
